@@ -27,6 +27,8 @@ jobs:
           flutter create --platforms=android --project-name beat_studio --org com.eee .
           rm -rf lib pubspec.yaml test
           cp -r /tmp/src/lib . && cp /tmp/src/pubspec.yaml .
+          sed -i 's/^  record: .*/  record: ^6.0.0/' pubspec.yaml
+          grep -n 'record' pubspec.yaml
       - name: Patch android
         run: |
           M=android/app/src/main/AndroidManifest.xml
